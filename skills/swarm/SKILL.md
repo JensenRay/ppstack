@@ -19,7 +19,7 @@ Track these phases in the session plan tool or a short checklist.
 
 1. State the done predicate and the artifact or report the swarm must return.
 2. Choose the shape. Partition into slices, race N workers on identical briefs, or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or `best-of` before spawning.
-3. Resolve the `swarm workers` role with [Pi workers](../setup-pstack/references/pi-workers.md). For a model race, name each arm's required model and effort up front. Partitioned work can use inherited settings.
+3. Resolve the `swarm workers` role with [Pi workers](../setup-ppstack/references/pi-workers.md). For a model race, name each arm's required model and effort up front. Partitioned work can use inherited settings.
 4. Give each worker its own writable output when it writes. When workers verify or measure commits, each brief names the exact SHAs. A measurement brief also names the method (sample count, what one sample is, order). The worker records both in its result.
 
 ## Phase B: Fan out

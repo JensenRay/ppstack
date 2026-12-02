@@ -79,7 +79,7 @@ Proceed with reversible work the user authorized and tools the session exposes. 
 
 The parent owns the playbook, checks every delegate's work and writes the final summary. For a playbook worker, include the [pp-agent brief](../../roles/pp-agent.md). A comment reviewer gets the [comment-sicko brief](../../roles/comment-sicko.md). Routed skills such as **arena** and **swarm** define their own worker and judge briefs.
 
-Dispatch with pi-subagents’ `subagent` tool as described in [Pi workers](../setup-pstack/references/pi-workers.md). Select the playbook's role (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), `judgment and prose` for synthesis, or `swarm workers` for verification and mechanical work. A missing role or `inherit-parent` inherits the session setting. Batch independent tasks together. Use the configured concurrency limit when sizing each batch.
+Dispatch with pi-subagents’ `subagent` tool as described in [Pi workers](../setup-ppstack/references/pi-workers.md). Select the playbook's role (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), `judgment and prose` for synthesis, or `swarm workers` for verification and mechanical work. A missing role or `inherit-parent` inherits the session setting. Batch independent tasks together. Use the configured concurrency limit when sizing each batch.
 
 Separate writers by paths or worktrees. Give independent reviewers fresh context and the artifact's revision. A fresh worker on the same model can provide an independent review. Identify the actual model and limits when a comparison requires model diversity. If delegation is unavailable, work through separable steps locally and report any independent check still outstanding.
 

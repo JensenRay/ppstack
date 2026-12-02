@@ -1,9 +1,9 @@
 ---
-name: setup-pstack
-description: Configure the Pi models, reasoning effort and concurrency used by ppstack workflows. Use for “configure ppstack models”, “pstack budget”, or changes to a role's model.
+name: setup-ppstack
+description: Configure the Pi models, reasoning effort and concurrency used by ppstack workflows. Use for “configure ppstack models”, “ppstack budget”, or changes to a role's model.
 ---
 
-# Setup pstack
+# Setup ppstack
 
 Choose a Pi model, thinking level and concurrency limit for ppstack workers. Save the choices in `${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/ppstack/models.json`.
 

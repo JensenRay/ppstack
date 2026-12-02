@@ -14,7 +14,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. Use the `arena runners` role, or the role named by the calling workflow. Follow [Pi workers](../setup-pstack/references/pi-workers.md) to resolve settings, launch and collect results. Run one candidate per configured seat, or three independent candidates by default. If only one seat was configured, honor it and report the limit on comparison. Only claim a multi-model comparison when distinct models actually ran.
+3. Use the `arena runners` role, or the role named by the calling workflow. Follow [Pi workers](../setup-ppstack/references/pi-workers.md) to resolve settings, launch and collect results. Run one candidate per configured seat, or three independent candidates by default. If only one seat was configured, honor it and report the limit on comparison. Only claim a multi-model comparison when distinct models actually ran.
 4. Give each candidate its own output location, preferably a disposable worktree at the same source revision. For a non-code artifact use a unique temporary directory per candidate. Make the same relevant working-tree changes and grounding available to every seat.
 
 ## Phase B: Fan out
@@ -23,7 +23,7 @@ Start the candidates as independent Pi workers, in waves when slots are limited.
 
 ## Phase C: Cross-judge
 
-Once the candidates finish writing, [check the judge's read-only profile](../setup-pstack/references/pi-workers.md#choose-a-profile). Give one fresh judge the rubric and artifacts by neutral path label. Use the `arena cross-judge pool` role. The judge scores each candidate per criterion and recommends a base while the parent reads the work. Prefer a distinct available model when the user has selected one. Identify a same-model review as an independent context on the same model. If no independent judge runs, say so and score the candidates directly in Phase D.
+Once the candidates finish writing, [check the judge's read-only profile](../setup-ppstack/references/pi-workers.md#choose-a-profile). Give one fresh judge the rubric and artifacts by neutral path label. Use the `arena cross-judge pool` role. The judge scores each candidate per criterion and recommends a base while the parent reads the work. Prefer a distinct available model when the user has selected one. Identify a same-model review as an independent context on the same model. If no independent judge runs, say so and score the candidates directly in Phase D.
 
 ## Phase D: Pick a base
 

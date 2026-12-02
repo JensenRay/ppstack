@@ -12,7 +12,7 @@ Answer the question, read the workflow you recommend and give one example prompt
 
 Start a Pi session with `/skill:pp-mode`, the goal and a check that can pass or fail. The mode selects a playbook and follows its steps. [Prompting](references/prompting.md) and [recipes](references/recipes.md) have examples.
 
-To pick Pi models and reasoning effort for individual roles, run [`/skill:setup-pstack`](../setup-pstack/SKILL.md). The default is to inherit the current model. If the project has no way to exercise its real app, use [`/skill:create-verification-skill`](../create-verification-skill/SKILL.md).
+To pick Pi models and reasoning effort for individual roles, run [`/skill:setup-ppstack`](../setup-ppstack/SKILL.md). The default is to inherit the current model. If the project has no way to exercise its real app, use [`/skill:create-verification-skill`](../create-verification-skill/SKILL.md).
 
 ## Pick a skill
 
@@ -47,7 +47,7 @@ To pick Pi models and reasoning effort for individual roles, run [`/skill:setup-
 | Vet a performance number before reporting or acting on it | [`/skill:benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | Run a large or cross-cutting change, or one to review after stepping away | [`/skill:figure-it-out`](../figure-it-out/SKILL.md) |
 | Keep a decision log during a run, and review it afterward | [`/skill:show-me-your-work`](../show-me-your-work/SKILL.md) |
-| Pick a model for each role and a reasoning budget | [`/skill:setup-pstack`](../setup-pstack/SKILL.md) |
+| Pick a model for each role and a reasoning budget | [`/skill:setup-ppstack`](../setup-ppstack/SKILL.md) |
 | Turn their own working habits into a personal mode skill | [`/skill:automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`/skill:reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/skill:correct`](../correct/SKILL.md) |
