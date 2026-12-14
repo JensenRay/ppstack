@@ -1,6 +1,6 @@
 ### Eval
 
-**You own the experiment design. Plan, blind, run, synthesize.**
+**You own the experiment design. Plan, blind, run, synthesize.** Scale the design to the change: skip full evals for mechanical fixes, and use only the controls that can change the merge decision.
 
 **Non-negotiables for blinding:**
 
@@ -10,16 +10,16 @@
 - Sanitize directory and slug names. Use project-shaped names a user might pick.
 - Don't tell the candidate other candidates exist.
 - The judge can know it's judging but sees outputs by sanitized label only, never by model name.
-- Comparing two variants: one judge scores both sets in a single pass on one scale, blind to which set each came from.
+- Comparing two variants: one judge scores both sets in a single pass on one scale, blind to which set each output came from. For pairwise judging, swap A/B order across two passes (count order flips as ties) to cancel position bias, and check whether winners are simply longer (verbosity bias).
 
 **Steps:**
 
-1. **Frame.** State what variant is under test and what behavior counts as success. Write the rubric (3-6 concrete criteria) for the judge only. Hold it back from candidates.
-2. **Set up sanitized environments.** Per-candidate working dir with the variant in place. Plant any context an organic task would have: a project skeleton, the skills the candidate would naturally read.
-3. **Author one organic prompt.** What a user would type. No leakage of what's being measured.
-4. **Spawn independent candidates** with fresh context and the same prompt, using the **arena** skill's runner settings. Give each a separate sanitized working directory and keep the rubric and other candidates' outputs out of its context. When all seats inherit one model, label the experiment accordingly. If the host cannot isolate their context, report that the blind experiment could not run.
-5. **Spawn one blinded judge** in fresh context per the **arena** skill. Prefer a different available Pi model if the session authorizes it. Report limits on model diversity. Judge sees outputs by sanitized label and the rubric, never a model name.
-6. **Verify the chain from transcripts, not self-report.** Inspect the candidate's tool calls and results in its persisted Pi session (`details.results[i].sessionFile`) or use its run ID with `subagent({action:"status", id, options:{view:"transcript"}})`. The status view returns a tail. Check which files the candidate actually opened, then grade chain-following from those reads and the shape of the code. If the relevant events are unavailable, mark this criterion unverified and score the observable artifacts separately.
-7. **Read every candidate output yourself** end to end. Compare to the judge's verdict. Disagreement means a model is biased or the rubric is ambiguous. Synthesize.
+1. **Frame and preregister.** Freeze the variants, tasks, grading checks, exclusion rule, and promote threshold before running. Pair the variant against an unmodified control arm on identical `(task, model)` cells. Add a negative-control task when the edit could over-trigger or bloat unrelated work. For multi-part edits, run an ablation (minimal subset or leave-one-out) so dead clauses do not ride along. Define deterministic behavioral checks first; write a 3-6 criterion rubric only for subjective dimensions a judge must score, and hold both back from candidates.
+2. **Set up sanitized environments.** Per-candidate working dir with the variant in place. Plant any context an organic task would have: a project skeleton, the skills the candidate would naturally read. Keep sibling variants and grading inputs out of reach. If the host cannot isolate the arms, report that the blind experiment could not run.
+3. **Author organic prompts.** Use what a user would type. No leakage of what's being measured. Pilot baseline once to rule out ceiling or floor effects before scaling up.
+4. **Spawn parallel candidates** on different models per [Arena Phase B](../../arena/SKILL.md#phase-b-fan-out). Use a fresh `delegate` in each sanitized directory with the same prompt per `(task, model)` cell. Run `k >= 2` independent trials per cell when stochastic variance could flip the verdict (report spread or `pass^k`, and call gaps inside noise inconclusive). Record actual models and any missing diversity. Use the [pp-mode effort rules](../SKILL.md#subagents) and medium effort for dispatch or packing only.
+5. **Grade deterministically first, then spawn one blinded judge** from a vendor other than yours, per [Arena Phase C](../../arena/SKILL.md#phase-c-cross-judge). Skip the judge when deterministic checks decide the outcome. Judge sees outputs by sanitized label and the subjective rubric only. Never a model name.
+6. **Verify adherence and zero contamination from transcripts, not self-report.** Inspect only these runs' tool calls and results in `details.results[i].sessionFile` or via `subagent({action:"status", id, options:{view:"transcript"}})`. The status view is a tail. Do not search unrelated sessions. Confirm treatment opened the variant and control never read sibling variants, git history, or other runs. Grade from actual reads and output shape. Mark missing evidence unverified. For dropouts or non-adherence, report intention-to-treat totals over all assigned runs before any per-protocol slice.
+7. **Read every candidate output yourself** end to end. Compare to the judge's verdict. Disagreement means a model is biased or the rubric is ambiguous. When output quality is human-read prose or judgment, include blinded baseline-vs-variant pairs so the operator can judge quality directly. Synthesize.
 
-**Reply:** variant under test, rubric, per-candidate notes, judge's verdict, your synthesis, and a recommendation for whether to promote the variant.
+**Reply:** variant under test, checks and rubric, per-candidate notes, judge's verdict (if run), blinded pairs (when prose or judgment matters), your synthesis, and a recommendation for whether to promote, trim, or reject the variant.

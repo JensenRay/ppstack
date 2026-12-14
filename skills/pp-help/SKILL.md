@@ -6,13 +6,15 @@ disable-model-invocation: true
 
 # pp help
 
-Answer the question, read the workflow you recommend and give one example prompt. If the user asked to do the work, follow [pp-mode](../pp-mode/SKILL.md) directly.
+For a help question, don't start the work. Read the workflow you recommend, lead with the answer, give one example prompt and link the source. If the need is unclear, ask once whether they want setup, help starting a task, a skill recommendation, troubleshooting or customization. If the user asked to do the work, follow [pp-mode](../pp-mode/SKILL.md) directly.
 
 ## Get started
 
-Start a Pi session with `/skill:pp-mode`, the goal and a check that can pass or fail. The mode selects a playbook and follows its steps. [Prompting](references/prompting.md) and [recipes](references/recipes.md) have examples.
+[Install ppstack and pi-subagents](../../README.md#installation). Start a task with `/skill:pp-mode`, the goal and a check that can pass or fail. Allow delegation explicitly when needed. Pi loads the skill for that message, not as a persistent mode. The parent selects a playbook, tracks its steps and calls `pp-agent` by name for direct delegation. [Prompting](references/prompting.md) and [recipes](references/recipes.md) have examples.
 
-To pick Pi models and reasoning effort for individual roles, run [`/skill:setup-ppstack`](../setup-ppstack/SKILL.md). The default is to inherit the current model. If the project has no way to exercise its real app, use [`/skill:create-verification-skill`](../create-verification-skill/SKILL.md).
+When setup or cost matters, check `${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/ppstack/models.json`. Missing roles use [Pi worker defaults](../setup-ppstack/references/pi-workers.md#launch-independent-seats). Offer [`/skill:setup-ppstack`](../setup-ppstack/SKILL.md) once to choose a budget, inherit the chat's model or shorten the panel lists. Each panel entry starts one run. A concurrency limit bounds simultaneous runs, not total cost.
+
+When proof matters, check for an existing project harness before recommending [`/skill:create-verification-skill`](../create-verification-skill/SKILL.md). For races and invariants, check for an existing formal verification skill before suggesting creation or maintenance.
 
 ## Pick a skill
 
@@ -36,6 +38,8 @@ To pick Pi models and reasoning effort for individual roles, run [`/skill:setup-
 | Fix a bug test-first when a cheap local test exists | [`/skill:tdd`](../tdd/SKILL.md) |
 | Apply TypeScript rules to `.ts` or `.tsx` work | [`/skill:typescript-best-practices`](../typescript-best-practices/SKILL.md) |
 | Strip comments before review, using a reviewer that didn't write them | [`/skill:no-comments`](../no-comments/SKILL.md) |
+| Replace enforceable agent instructions with checks and measure which prose helps | [`/skill:no-prose`](../no-prose/SKILL.md) |
+| Build a webhook-driven bot UI with a server-side sender key | [`/skill:make-bot-ui`](../make-bot-ui/SKILL.md) |
 | Clean AI tells out of prose | [`/skill:unslop`](../unslop/SKILL.md) |
 | Write docs, an RFC, a README, a PR description, or a commit message to a standard | [`/skill:technical-writing`](../technical-writing/SKILL.md) |
 | Hear the last reply again in plain words | [`/skill:bro`](../bro/SKILL.md) |
@@ -51,14 +55,6 @@ To pick Pi models and reasoning effort for individual roles, run [`/skill:setup-
 | Turn their own working habits into a personal mode skill | [`/skill:automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`/skill:reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/skill:correct`](../correct/SKILL.md) |
-| Monitor one open PR until it is ready for review | [`/skill:babysit`](../babysit/SKILL.md) |
-| Track down a failing PR check | [`/skill:fix-ci`](../fix-ci/SKILL.md) |
-| Inspect feedback on a PR | [`/skill:get-pr-comments`](../get-pr-comments/SKILL.md) |
-| Resolve conflicts and validate the result | [`/skill:fix-merge-conflicts`](../fix-merge-conflicts/SKILL.md) |
-| Clean up code before committing | [`/skill:deslop`](../deslop/SKILL.md) |
-| Review structure and maintainability | [`/skill:thermo-nuclear-code-quality-review`](../thermo-nuclear-code-quality-review/SKILL.md) |
-| Prepare a PR for its reviewers | [`/skill:make-pr-easy-to-review`](../make-pr-easy-to-review/SKILL.md) |
-| Summarize the user's recent commits | [`/skill:what-did-i-get-done`](../what-did-i-get-done/SKILL.md) |
 | Find their way around ppstack | `/skill:pp-help` |
 
 Close calls:
@@ -71,14 +67,25 @@ Close calls:
 
 ## Select a playbook
 
-In `/skill:pp-mode`, describe the outcome. For example:
+Playbooks are step lists inside `/skill:pp-mode`, not slash commands. Describe the outcome. For example:
 
-- "babysit this pr" or "check on pr 123" runs Babysit. It drives the PR to merge-ready and stops there. It doesn't merge unless the user asks to merge, land, or ship.
+- "babysit this pr" or "check on pr 123" runs [Babysit](../pp-mode/playbooks/babysit.md). It drives the PR to merge-ready and stops there. It doesn't merge unless the user asks to merge, land, or ship.
 - "land the stack" runs Shipping.
 - "take over this branch" runs Session pickup.
 - "pause safely" runs Pause safely.
 - "full autopilot on this queue" runs Autopilot-full. "autopilot, don't merge" runs Autopilot-stack.
 - "run the eval playbook" runs Eval.
-- "coordinate these independent PRs over several days" runs [Orchestrate](../pp-mode/playbooks/orchestrate.md).
 
-For work spanning phases, the [Multi-phase plan](../pp-mode/playbooks/multi-phase-plan.md) writes a plan. For a design question, use the Prototype playbook or `/skill:architect`. The [main skill](../pp-mode/SKILL.md) lists each playbook and the engineering principles it can apply.
+For work spanning phases, the [Multi-phase plan](../pp-mode/playbooks/multi-phase-plan.md) writes a plan. For a design question, use the Prototype playbook or `/skill:architect`. The [main skill](../pp-mode/SKILL.md) lists each playbook and the engineering principles it can apply. Ask for a principle by name or invoke `/skill:principle-<name>` directly.
+
+## Troubleshoot a run
+
+- Mode drifted? Start a new task with `/skill:pp-mode`. If a skill didn't trigger automatically, invoke it explicitly. Only `/skill:setup-ppstack` is auto-discoverable.
+- Missing agent? Check [Pi workers](../setup-ppstack/references/pi-workers.md#choose-a-profile), installed packages and same-name overrides. Reload after changing the installation.
+- A model choice didn't apply? Check the role, user overrides and the actual model and effort recorded in the child session.
+- Workers collided? Assign separate worktrees. A fresh context does not isolate files.
+- An unattended run never finishes? Give it a pass/fail check instead of a duration. A green build alone doesn't prove behavior. Ask for the real flow, stored value or profile.
+
+## Customize
+
+Use `/skill:automate-me` to draft a personal mode or `/skill:reflect` for lessons from a run. Ask `/skill:pp-mode` to author a skill and use the Eval playbook to test it blind. Fix the skill separately from the feature that exposed the problem.

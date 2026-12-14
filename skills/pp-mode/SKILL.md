@@ -14,12 +14,13 @@ The Principles section below grounds every trigger. In your reply, name each pri
 
 The remaining triggers live only here:
 
-- First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
-- Starting a worker → give it the absolute paths of [worker.md](worker.md), its role brief, its assigned worktree and files. If the task uses a skill, resolve its installed `SKILL.md` and tell the worker to read it first. State the goal, write scope and proof required.
+- First message → restate the user's goal and the smallest change that meets it, then proceed. Open each PR `## Why` and final report with the goal.
+- Starting any agent → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Follow with the goal, assignment, scope and proof required. Include this `SKILL.md`'s absolute path for every `pp-agent`.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
+- Reading or editing `.ts` or `.tsx` → **typescript-best-practices**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
-- Before commit → **deslop** from this package. Before review → **no-comments**.
+- Before commit → use the separately installed `deslop` skill (upstream: `cursor-team-kit`). If unavailable, report the missing check. Before review → **no-comments**.
 - Driving a real surface → use the project's browser or device harness, an available desktop/browser tool, or a terminal process (PTY for a TUI). Capture what the user sees. If the surface is unavailable, report the missing evidence.
 - A number you measured → **benchmark-checklist**.
 - PR status → the **Babysit** playbook. Landing a green stack → the **Shipping** playbook.
@@ -77,11 +78,13 @@ Proceed with reversible work the user authorized and tools the session exposes. 
 
 ## Subagents
 
-The parent owns the playbook, checks every delegate's work and writes the final summary. For a playbook worker, include the [pp-agent brief](../../roles/pp-agent.md). A comment reviewer gets the [comment-sicko brief](../../roles/comment-sicko.md). Routed skills such as **arena** and **swarm** define their own worker and judge briefs.
+**The chat that receives `/skill:pp-mode` runs the playbook.** Use `subagent({agent: "pp-agent", ...})` for delegates spawned directly in its steps. Never delegate the whole playbook. Routed skills such as **interrogate**, **swarm**, **arena** and **no-comments** set their own profiles. Respect them.
 
-Dispatch with pi-subagents’ `subagent` tool as described in [Pi workers](../setup-ppstack/references/pi-workers.md). Select the playbook's role (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), `judgment and prose` for synthesis, or `swarm workers` for verification and mechanical work. A missing role or `inherit-parent` inherits the session setting. Batch independent tasks together. Use the configured concurrency limit when sizing each batch.
+Follow [Pi workers](../setup-ppstack/references/pi-workers.md) for authorization, dispatch and model selection. Use `async: true`, fresh context and file pointers, not inlined context. Batch independent tasks up to the configured limit. Separate writers by paths or worktrees. The parent dispatches any follow-on agents a delegate needs. If delegation is unavailable, do permissible local work and report outstanding independent checks.
 
-Separate writers by paths or worktrees. Give independent reviewers fresh context and the artifact's revision. A fresh worker on the same model can provide an independent review. Identify the actual model and limits when a comparison requires model diversity. If delegation is unavailable, work through separable steps locally and report any independent check still outstanding.
+Read the playbook's role (`feature, refactoring`, `bug-fix`, `perf-issue` or `hillclimb`), `judgment and prose` for synthesis, or `swarm workers` for verification and mechanical work. Keep a panel seat's listed effort. For other roles, raise the starting effort one step for the hardest work, lower it one for judgment or two for routine work, within supported levels and the user's budget. Never exceed `xhigh`.
+
+You own every delegate's work. Review the diff and write your own summary. A second opinion means the same prompt on another vendor's model. Identify missing coverage rather than counting a same-vendor rerun.
 
 **Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Resume an existing subagent only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs.
 
@@ -91,6 +94,6 @@ Write short declarative sentences with no long dash and no colon as a connector.
 
 ## Playbooks
 
-Open the matching file under `playbooks/` and track its steps with the session's plan tool if available, or a short checklist. For a standing program with several PR owners and independent gates, use [Orchestrate](playbooks/orchestrate.md). For one sustained task with a checkable exit condition, use [Autonomous run](playbooks/autonomous-run.md). For an uncovered task, ask the **figure-it-out** skill to design a playbook.
+Open the matching file under `playbooks/` and copy its steps into the session's plan tool or a short checklist before starting. Large, cross-cutting or unattended work, or a task no playbook fits, routes to **figure-it-out**. Honor a playbook the user explicitly chose.
 
-[Investigation](playbooks/investigation.md), [Bug fix](playbooks/bug-fix.md), [Perf issue](playbooks/perf-issue.md), [Hillclimb](playbooks/hillclimb.md), [Runtime forensics](playbooks/runtime-forensics.md), [Trace forensics](playbooks/trace-forensics.md), [Feature](playbooks/feature.md), [Refactoring](playbooks/refactoring.md), [Prototype](playbooks/prototype.md), [Visual parity](playbooks/visual-parity.md), [Authoring a skill](playbooks/authoring-a-skill.md), [Eval](playbooks/eval.md), [Babysit](playbooks/babysit.md), [Shipping](playbooks/shipping.md), [Autonomous run](playbooks/autonomous-run.md), [Autopilot-full](playbooks/autopilot-full.md), [Autopilot-stack](playbooks/autopilot-stack.md), [Orchestrate](playbooks/orchestrate.md), [Session pickup](playbooks/session-pickup.md), [Pause safely](playbooks/pause-safely.md), [Multi-phase plan](playbooks/multi-phase-plan.md), [Worktree cleanup](playbooks/worktree-cleanup.md), [Opening a PR](playbooks/opening-a-pr.md).
+[Investigation](playbooks/investigation.md), [Bug fix](playbooks/bug-fix.md), [Perf issue](playbooks/perf-issue.md), [Hillclimb](playbooks/hillclimb.md), [Runtime forensics](playbooks/runtime-forensics.md), [Trace forensics](playbooks/trace-forensics.md), [Feature](playbooks/feature.md), [Refactoring](playbooks/refactoring.md), [Prototype](playbooks/prototype.md), [Visual parity](playbooks/visual-parity.md), [Authoring a skill](playbooks/authoring-a-skill.md), [Eval](playbooks/eval.md), [Babysit](playbooks/babysit.md), [Shipping](playbooks/shipping.md), [Autonomous run](playbooks/autonomous-run.md), [Autopilot-full](playbooks/autopilot-full.md), [Autopilot-stack](playbooks/autopilot-stack.md), [Session pickup](playbooks/session-pickup.md), [Pause safely](playbooks/pause-safely.md), [Multi-phase plan](playbooks/multi-phase-plan.md), [Worktree cleanup](playbooks/worktree-cleanup.md), [Opening a PR](playbooks/opening-a-pr.md).

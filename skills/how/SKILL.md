@@ -12,7 +12,7 @@ If the scope is ambiguous, state your interpretation and explore. The user can r
 
 ## 1. Explain
 
-Give a fresh Pi worker the read-only investigation. If subagents are unavailable, trace the same files in this session. Give it the user's question and this brief:
+Launch one fresh subagent with a [verified read-only profile](../setup-ppstack/references/pi-workers.md#choose-a-profile) and the [worker kickoff](../setup-ppstack/references/pi-workers.md#brief-the-child). If you are already the assigned investigator or no suitable subagent is available, follow the brief in this session instead of spawning again. Give the investigator the user's question and this brief:
 
 > You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
 

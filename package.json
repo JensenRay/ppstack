@@ -5,8 +5,11 @@
   "license": "MIT",
   "keywords": ["pi-package"],
   "repository": "github:JensenRay/ppstack",
-  "files": ["roles", "skills"],
+  "files": ["agents", "skills"],
   "pi": {
-    "skills": ["./skills"]
+    "skills": ["./skills"],
+    "subagents": {
+      "agents": ["./agents"]
+    }
   }
 }

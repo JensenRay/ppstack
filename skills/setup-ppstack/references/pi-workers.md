@@ -1,14 +1,32 @@
 # Dispatch with pi-subagents
 
-Use the installed extension's `subagent` tool. If Pi exposes only `subagents_enable`, call it before dispatch.
+Use the installed pi-subagents extension's `subagent` tool only when delegation is authorized by the request or applicable instructions. If Pi exposes only `subagents_enable`, call it first. Installation alone does not authorize delegation.
 
 ## Choose a profile
 
-Use a Pi `worker` for edits, a `scout` for investigation and a `reviewer` for independent review. Profiles can be overridden. For a read-only assignment, call `subagent({action:"list", options:{capabilities:true}})` in the dispatch context. Check the effective profile under the same discovery scope you will launch. It must be executable, use the Pi runner and have an explicit read-only tool allowlist. The bundled reviewer allows `read`, `grep`, `find`, `ls`, `watchdog_diff` and `contact_supervisor`. Check for ambient tools, shell, writes, delegation and additional tools or extensions that could mutate the work. Even a builtin with `acceptance.role` of `read-only` can have a local `bash` override. If the tool permissions are wider or uncertain, select a verified read-only profile or report the seat unavailable.
+| Assignment | `agent` |
+| --- | --- |
+| Direct delegation from a pp-mode playbook | `pp-agent` |
+| No-comments review | `comment-sicko` |
+| General-purpose Arena runners, Swarm workers and Interrogate adversaries | `delegate` |
+| Independent read-only review or judging | `reviewer` or a suitable verified read-only profile |
+
+Check `subagent({action:"list", options:{capabilities:true}})` in the dispatch context. User and project definitions can shadow package agents. Confirm that `pp-agent` and `comment-sicko` resolve to this package when requested. If missing or shadowed, report the conflict. Do not silently replace them with a generic worker. The parent handles further dispatches on behalf of a delegate.
+
+For read-only work verify the Pi runner has an explicit read-only tool allowlist and no ambient or additional tools that could mutate the work. `comment-sicko` declares `read`, `grep`, `find`, `ls`; Pi may add `contact_supervisor`. The builtin `reviewer` also permits `watchdog_diff`. A profile name or `acceptanceRole` alone is not proof: the builtin `scout` even allows shell and writes. If uncertain, use a verified read-only profile or report the seat unavailable.
 
 ## Brief the child
 
-Give each child the goal, absolute worktree path, allowed files and required evidence. Pi expands `/skill:name` in user input. When delegating a skill, resolve its installed `SKILL.md` from the calling skill's link. For a caller outside the package, Pi RPC's `get_commands` returns the installed path in `sourceInfo.path` on the matching `source: "skill"`, `name: "skill:<name>"` entry. Include the absolute path in the task and tell the child to read and follow it first. Include absolute paths to required role briefs and other inputs. Confirm the child can read them from its assigned location. A fresh child may have skill inheritance disabled.
+Resolve `<mode>` to the absolute directory of [pp-mode](../../pp-mode/SKILL.md) in this installation. Start every task with `Read <mode>/worker.md before anything else.` Then give the goal, absolute worktree path, allowed files and required evidence. For `pp-agent`, supply `<mode>/SKILL.md` as the next read. For a delegated skill, give the absolute `SKILL.md` path after these startup reads. Confirm the child can read the inputs. Pi expands `/skill:name` in user input, not in a child task. Hidden skills are not injected, even with skill inheritance.
+
+pi-subagents supplies the agent's own instructions by name. Do not send the agent definition path or repeat its rules. Example after resolving paths and role settings:
+
+```js
+subagent({
+  agent: "pp-agent", cwd: worktree, model, async: true, options: {context: "fresh"},
+  task: `Read ${mode}/worker.md before anything else.\n${goal}\nRead ${mode}/SKILL.md in full.\n${scopeAndChecks}`
+})
+```
 
 ## Prepare a diff review
 
@@ -27,19 +45,30 @@ Give every reviewer absolute paths to the three patches, the readable untracked 
 
 ## Launch independent seats
 
-Read the role preferences with the [settings helper](../scripts/models.py). The parent maps each ppstack role to a profile and applies run-specific overrides first. Resolve inherited model and effort from the current parent session and pass `provider/model:level` in the task's `model` field. For an ordered panel, use one task per configured seat, including repeated models. For an ordered judge pool, select the first available distinct model when possible.
+Run `uv run --no-project <absolute-path-to-models.py> show` using the [settings helper](../scripts/models.py). Apply the user's run-specific choices first, then saved roles, then these upstream defaults where permitted and available in `subagent({action:"models"})`:
+
+| Role | Preferred model and starting effort |
+| --- | --- |
+| Code playbooks, `judgment and prose` | Opus 5.5 fast, xhigh |
+| `swarm workers` and verification | Opus 5.5 fast, high |
+| `arena runners`, `interrogate reviewers` | Fable 5.2 high, Opus 5.5 fast high, Gemini 4 Neon xhigh |
+| `arena cross-judge pool` | Opus 5.5 fast high, Gemini 4 Neon xhigh, in order |
+
+Use only Pi's available provider-qualified IDs and supported levels. Never pass Cursor model slugs or enable a paid service tier implicitly. For unavailable defaults, use an authorized same-family alternative, then inherit the parent for ordinary work or runner seats. Report substitutions and lost diversity. Outside panels use Fable 5.2 only if the user requested it or two Opus 5.5 xhigh attempts at the same brief failed its check. Never retry a rejected identifier or silently substitute for a required model.
+
+Resolve `auto` and `inherit-parent` against the current parent session. Pass `provider/model:level` in `model` without changing the agent profile. For a panel list, run one task per entry, including repetitions. For a judge pool, run only one judge. Take the first available entry from another model vendor than the parent's, skipping aliases. Fable and Opus are one vendor, regardless of provider. If the parent's model is unknown, use the first explicit model and disclose the missing vendor check. If no eligible judge exists, report the gap.
 
 For independent seats, set `options.context` to `fresh`. In the built-in parallel workflow, `cwd` and `model` belong on individual tasks. Substitute each seat's assigned worktree, resolved settings and full brief in this example.
 
 ```json
 {
   "workflow": "parallel",
-  "async": false,
+  "async": true,
   "options": {"context": "fresh"},
   "args": {
     "tasks": [
-      {"agent": "reviewer", "cwd": "/tmp/seat-a", "model": "provider/model:medium", "task": "Inspect the supplied parser change for empty-input handling."},
-      {"agent": "reviewer", "cwd": "/tmp/seat-b", "model": "provider/model:medium", "task": "Inspect the supplied parser change for incompatible caller assumptions."}
+      {"agent": "reviewer", "cwd": "/tmp/seat-a", "model": "provider/model:medium", "task": "Read /abs/skills/pp-mode/worker.md before anything else.\nInspect the supplied parser change for empty-input handling."},
+      {"agent": "reviewer", "cwd": "/tmp/seat-b", "model": "provider/model:medium", "task": "Read /abs/skills/pp-mode/worker.md before anything else.\nInspect the supplied parser change for incompatible caller assumptions."}
     ]
   }
 }

@@ -14,15 +14,13 @@ The scope is what the user names. Otherwise it is the branch diff from its merge
 
 ## Fan out
 
-Follow [Arena](../arena/SKILL.md) Phase A steps 3 and 4 and Phase B, using the `interrogate reviewers` role. Start fresh reviewers from the same reviewed HEAD. In each disposable worktree reproduce the scope's staged, unstaged and non-ignored untracked changes, including deletions. For a diff, [prepare the review inputs](../setup-ppstack/references/pi-workers.md#prepare-a-diff-review) and give every seat the merge-base-to-HEAD patch, both local patches and the untracked manifest. For a design, supply the document and relevant source paths. [Check the profile's read-only tools](../setup-ppstack/references/pi-workers.md#choose-a-profile) before dispatch. Give each reviewer the scope, intent, absolute input and worktree paths, and this brief:
+Follow [Arena](../arena/SKILL.md) Phase A steps 3 and 4 and Phase B, using the `interrogate reviewers` role. Start fresh reviewers from the same reviewed HEAD. In each disposable worktree reproduce the scope's staged, unstaged and non-ignored untracked changes, including deletions. For a diff, [prepare the review inputs](../setup-ppstack/references/pi-workers.md#prepare-a-diff-review) and give every seat the merge-base-to-HEAD patch, both local patches and the untracked manifest. For a design, supply the document and relevant source paths. Use `agent: "delegate"` so each adversary can run its own probes in its disposable worktree. Do not give it the user's checkout as a scratch space. Give each adversary the scope, intent, absolute input and worktree paths, and this brief instead of the Arena artifact request:
 
-> Inspect the change and its callers. For each suspected failure, give the exact command or minimal test the parent can run in this worktree, the expected result, and what observation would establish the defect. For a design or plan, propose a small probe of the current tree. Leave out style, naming, and hypothetical future changes. No candidates is a valid result.
-
-Run the proposed checks in the corresponding disposable worktrees. Record actual output separately from the reviewer's prediction. When a reviewer needs more evidence, send it the result with its worker ID.
+> Break this change. Prove each finding with a run against the real code, such as a failing test, a repro script, or command output that shows the wrong behavior. For a design or plan, run a prototype or probe the current tree. Keep repros in your own worktree. Report each finding with a title, the exact command, the output it printed, and the output the intent requires. Leave out anything you did not run. That covers style, naming, structure, and risks that need a future change to matter. No findings is a valid result.
 
 ## Verify
 
-For each finding, inspect the repro and its actual output per Arena Phase F. State that the parent ran the check. Keep a finding when the output shows the failure and the failure breaks the intent. Drop the rest. Merge findings that share a root cause.
+Inspect each repro, then independently rerun its command in the assigned disposable worktree per Arena Phase F. Check that the repro itself did not introduce the failure. Keep a finding when the output shows the failure and the failure breaks the intent. Drop the rest. Merge findings that share a root cause.
 
 Skip arena Phases C, D, and E. Adversaries find different failures, so the verdict keeps every verified finding, not one adversary's list.
 

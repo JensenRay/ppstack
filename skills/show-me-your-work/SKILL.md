@@ -64,7 +64,7 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ## Cross-model review of the trail
 
-Before handing back, spawn a subagent on a different available Pi model family when the current session permits explicit routing. Otherwise use an independent Pi reviewer and report its actual model or that it inherited the session model. When delegation is unavailable, mark the independent review incomplete. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick each subagent's reasoning level for the job, per the Subagents section of the **pp-mode** skill.
+Before handing back, use [Pi workers](../setup-ppstack/references/pi-workers.md) to spawn a fresh read-only reviewer on a different vendor's model than the one that did the work. Self-review and same-vendor runs do not substitute. If no authorized cross-vendor review is available, mark it incomplete. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick each subagent's reasoning level for the job, per the Subagents section of the **pp-mode** skill.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.

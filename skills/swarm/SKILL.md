@@ -24,7 +24,7 @@ Track these phases in the session plan tool or a short checklist.
 
 ## Phase B: Fan out
 
-Launch Pi workers for the ready slices or race arms. Batch independent tasks with the parallel workflow. For a first-pass race, start each arm as a separate async run within the concurrency limit. Check each completion notice against the acceptance predicate. Cancel remaining workers only when the selected result satisfies the predicate. Each writer works in its own worktree or output directory. For a non-default branch, give the worker a worktree at the requested revision and include its absolute path in the brief. Preserve relevant uncommitted inputs when the task includes them.
+Launch ready slices or race arms with `agent: "delegate"` and `async: true`. Batch independent tasks in one `parallel` workflow, setting each task's `cwd` to its own worktree or output directory. For a first-pass race, start each arm as a separate async run within the concurrency limit. Check each completion notice against the acceptance predicate. Cancel remaining workers only when the selected result satisfies the predicate. Each writer works in its own worktree or output directory. For a non-default branch, give the worker a worktree at the requested revision and include its absolute path in the brief. Preserve relevant uncommitted inputs when the task includes them.
 
 Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first.
 
