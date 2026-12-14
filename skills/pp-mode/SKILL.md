@@ -19,6 +19,7 @@ The remaining triggers live only here:
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Reading or editing `.ts` or `.tsx` → **typescript-best-practices**.
+- Designing, implementing, or reviewing frontend UI → **frontend-design**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
 - Before commit → use the separately installed `deslop` skill (upstream: `cursor-team-kit`). If unavailable, report the missing check. Before review → **no-comments**.
 - Driving a real surface → use the project's browser or device harness, an available desktop/browser tool, or a terminal process (PTY for a TUI). Capture what the user sees. If the surface is unavailable, report the missing evidence.

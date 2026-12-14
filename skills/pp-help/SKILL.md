@@ -37,6 +37,7 @@ When proof matters, check for an existing project harness before recommending [`
 | Have independent reviewers examine a diff and try to break it | [`/skill:interrogate`](../interrogate/SKILL.md) |
 | Fix a bug test-first when a cheap local test exists | [`/skill:tdd`](../tdd/SKILL.md) |
 | Apply TypeScript rules to `.ts` or `.tsx` work | [`/skill:typescript-best-practices`](../typescript-best-practices/SKILL.md) |
+| Design, implement, or review frontend interfaces and interactions | [`/skill:frontend-design`](../frontend-design/SKILL.md) |
 | Strip comments before review, using a reviewer that didn't write them | [`/skill:no-comments`](../no-comments/SKILL.md) |
 | Replace enforceable agent instructions with checks and measure which prose helps | [`/skill:no-prose`](../no-prose/SKILL.md) |
 | Build a webhook-driven bot UI with a server-side sender key | [`/skill:make-bot-ui`](../make-bot-ui/SKILL.md) |
