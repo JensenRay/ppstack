@@ -1,22 +1,18 @@
 ---
 name: deslop
-description: Remove AI-generated code slop and clean up code style
+description: Clean AI-generated code slop, unnecessary comments, risky lint/type suppressions, and workaround code before commit. Use for /skill:deslop.
 ---
 
-# Remove AI code slop
+# Deslop
 
-Check the diff against main and remove AI-generated slop introduced in the branch.
+Inspect the scoped diff (default against `main`) and remove AI slop without changing intended behavior unless fixing a clear defect.
 
-## Focus Areas
+## Remove or Simplify
 
-- Extra comments that are unnecessary or inconsistent with local style
-- Defensive checks or try/catch blocks that are abnormal for trusted code paths
-- Casts to `any` used only to bypass type issues
-- Deeply nested code that should be simplified with early returns
-- Other patterns inconsistent with the file and surrounding codebase
+- **Unnecessary comments:** narration, section banners, commented-out code, and long justifications that restate code or apologize for workarounds.
+  - **Keep only:** legal/license headers, public API doc comments, non-obvious external/platform constraints we cannot reshape, issue/RFC links, and `prettier-ignore` or style-only lint ignores.
+- **Risky suppressions:** inspect every `@ts-ignore`, `@ts-expect-error`, `eslint-disable`, and `any` cast. If it hides a real type, correctness, or safety bug, fix the root cause instead of keeping the suppression.
+- **Defensive noise & bloat:** redundant nil checks or `try/catch` blocks on trusted internal paths, single-caller pass-through wrappers, and deeply nested code that simplifies with early returns.
+- **Internal surprises:** if code needs a warning comment (`IMPORTANT`, `do not remove`, `fine for now`), rename, extract, type, or fix the root cause (or encode the constraint in a type/test/lint) instead of polishing the comment.
 
-## Guardrails
-
-- Keep behavior unchanged unless fixing a clear bug.
-- Prefer minimal, focused edits over broad rewrites.
-- Keep the final summary concise (1-3 sentences).
+Prefer minimal, focused edits in scope. Do not widen the fence. Report deletions, fixes, and any unresolved out-of-scope constraints concisely.
