@@ -11,7 +11,7 @@ Start Pi or run `/reload`.
 
 ## Subagents
 
-`ppstack` provides two general-purpose subagents for Pi (`pi-subagents`) without imposing a fixed orchestration workflow. The main agent decides freely whether to work directly, delegate to `pp-worker`, ask `pp-reviewer` for a review, or combine them in any way.
+`ppstack` registers two general-purpose subagents for Pi (`pi-subagents`) without imposing a fixed subagent pipeline. How subagents are assigned, sequenced, or combined is left entirely to the orchestrating agent.
 
 - **`pp-worker`** (`agents/pp-worker.md`): general-purpose execution subagent (`read`, `grep`, `find`, `ls`, `bash`, `edit`, `write`, `contact_supervisor`) for investigating, implementing, fixing, refactoring, and testing tasks in a fresh context, returning its result directly.
 - **`pp-reviewer`** (`agents/pp-reviewer.md`): read-only review subagent (`read`, `grep`, `find`, `ls`, `watchdog_diff`, `contact_supervisor`; no bash, no edits) for inspecting code, diffs, plans, or deliverables on demand in a fresh context.
@@ -36,10 +36,19 @@ Start Pi or run `/reload`.
 
 Use `/subagents-models`, `/agents`, `/resume`, and `subagent` natively.
 
+## Usage
+
+```text
+/skill:pp-mode Fix empty CSV exports so headers are preserved and verify non-empty exports stay unchanged.
+/skill:swarm Audit auth, billing, and exports in parallel, then combine into one report.
+```
+
 ## Skills
 
 | Skill | Purpose |
 | --- | --- |
+| `pp-mode` | Pure Master orchestration contract + 7 playbooks (`feature`, `bug-fix`, `refactor`, `perf`, `investigate`, `plan`, `pr`), without prescribing subagent routing |
+| `swarm` | Pure Master parallel-slice orchestration via `pi-subagents`, without prescribing a fixed subagent pipeline |
 | `architect` | Design types, state ownership, and module boundaries before coding |
 | `interrogate` | Adversarial review of a diff or design (proven findings only) |
 | `blast-radius` | Downstream breakage analysis and safety proof |
