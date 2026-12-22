@@ -8,4 +8,4 @@ disable-model-invocation: true
 
 Before writing code, trace every system the change touches, then sketch two different shapes for it (types, signatures, module boundaries) and pick the one where each piece of state has one owner, each task has one way to do it, and callers need to know least. Redesign instead of patching if workarounds repeat.
 
-For a large or contested design, consult `oracle` for a second opinion or prototype competing shapes per [Prototype](../pp-mode/playbooks/prototype.md) instead of sketching alone.
+For a large or contested design, consult a read-only second-opinion advisor per [Host runtime adapter](../pp-mode/references/runtime.md) or prototype competing shapes per [Prototype](../pp-mode/playbooks/prototype.md) instead of sketching alone.

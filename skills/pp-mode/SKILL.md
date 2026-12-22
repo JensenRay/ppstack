@@ -6,18 +6,18 @@ disable-model-invocation: true
 
 # pp mode
 
-Use this playbook in the chat that received the task. Load a named skill from `../<name>/SKILL.md` relative to this file. Resolve playbooks and scripts from this skill's directory even when the target is another repository.
+Use this playbook in the chat that received the task. Load a named skill from `../<name>/SKILL.md` relative to this file, and read engineering principles from `references/principles/principle-<name>.md`. Resolve playbooks, references, and scripts from this skill's directory even when the target is another repository.
 
 ## Non-negotiables
 
-The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf SKILL.md you read this session.
+The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose reference file you read this session.
 
 The remaining triggers live only here:
 
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each PR `## Why` and final report with the goal.
 - Starting any agent → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Follow with the goal, assignment, scope and proof required. Include this `SKILL.md`'s absolute path for every delegated implementation worker.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
-- Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Contested design → **interrogate** (or consult `oracle` for a second opinion).
+- Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **ppswarm**. Contested design → **interrogate** (or consult a fresh read-only advisor for a second opinion).
 - Reading or editing `.ts` or `.tsx` → **typescript-best-practices**.
 - Designing, implementing, or reviewing frontend UI → **frontend-design**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
@@ -30,7 +30,7 @@ The remaining triggers live only here:
 
 ## Principles
 
-Read the leaf skill in full for any principle you apply. Each entry names when it applies. Each leaf is the **principle-<title>** skill, with the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its name.
+Read `references/principles/principle-<title>.md` in full for any principle you apply, with the title in kebab case (hyphens kept, other punctuation dropped) unless the entry gives its exact filename. Each entry names when it applies.
 
 **Core**
 
@@ -79,13 +79,13 @@ Proceed with reversible work the user authorized and tools the session exposes. 
 
 ## Subagents
 
-**The chat that receives `/skill:pp-mode` runs the playbook.** Delegate hands-on steps to native `pi-subagents` profiles (`worker` for edits, `delegate` for general tasks, `reviewer` for strict read-only review, `scout` for fast recon, `oracle` for second opinions, `researcher` / `evidence-auditor` for web/docs research). Never delegate the whole playbook. Routed skills such as **interrogate**, **swarm**, and **no-comments** set their own profiles. Respect them.
+**The chat that receives `pp-mode` runs the playbook.** Follow [Host runtime adapter](references/runtime.md) to detect the active host (**Pi** or **Antigravity**) and map roles to that host's native subagents (`worker`/`delegate`/`reviewer`/`scout`/`oracle`/`researcher` on Pi; `self`/`research`/`define_subagent`/`run_workflow` on Antigravity). Never delegate the whole playbook. Routed skills such as **interrogate**, **ppswarm**, and **no-comments** set their own profiles. Respect them.
 
-Follow [Pi subagents](references/pi-subagents.md) for authorization, native v0.91 tool usage, and kickoff briefs. Prefer background runs, `context: "fresh"`, and file pointers rather than inlined context. Separate concurrent writers by paths or `worktree: true`. The parent dispatches any follow-on agents a delegate needs. If delegation is unavailable, do permissible local work and report outstanding independent checks.
+Prefer background runs, fresh child context, and file pointers rather than inlined context. Separate concurrent writers by paths or isolated workspaces/worktrees. The parent dispatches any follow-on agents a delegate needs. If delegation is unavailable, do permissible local work and report outstanding independent checks.
 
-Models, thinking levels, and concurrency come from native Pi / `pi-subagents` settings (`~/.pi/agent/settings.json`, `.pi/settings.json`, `/subagents-models`). Leave `model` unset unless the user explicitly asks for an override.
+Models, thinking levels, and concurrency come from the host's native configuration (Pi `settings.json` / `/subagents-models`, or Antigravity model tiers). Leave model overrides unset unless the user explicitly asks for one.
 
-You own every delegate's work. Review the diff and write your own summary. A second opinion means a fresh `reviewer` or an `oracle` review that did not author the change, using context isolation rather than cross-vendor model panels.
+You own every delegate's work. Review the diff and write your own summary. A second opinion means a fresh read-only reviewer or advisor that did not author the change, using context isolation rather than cross-vendor model panels.
 
 **Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Resume an existing subagent only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs.
 
@@ -101,7 +101,7 @@ Open the matching file under `playbooks/` and copy its steps into the session's 
 
 ## Local Extensions
 
-Custom skills added for this Pi setup live alongside upstream skills without modifying upstream playbooks:
+Custom skills added alongside upstream skills without modifying upstream playbooks:
 
 - [deslop](../deslop/SKILL.md) — bundled pre-commit AI slop cleanup (upstream assumes Cursor's built-in `deslop`).
 - [frontend-design](../frontend-design/SKILL.md) — layout, visual style, interaction, motion, and rendered UI checks.

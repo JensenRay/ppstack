@@ -27,7 +27,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 - `/skill:pp-mode prototype a few options for <feature>. take screenshots or videos for me to compare.`
 - `/skill:pp-mode we need <feature>. use the architect skill first, and answer open questions with prototypes. let me review before proceeding.`
 - `/skill:pp-mode write a tutorial for how i would use <new package> first. then use the teach skill to explain why it beats the current one.`
-- `Ask oracle for a second opinion on this thread and our approach.`
+- `Ask a read-only second-opinion advisor (oracle on Pi, research on Antigravity) to critique this thread and our approach.`
 - `/skill:pp-mode turn this design into a plan. small verifiable PRs, each with its own verification steps.`
 - `/skill:pp-mode plan the migration of <library> to <target>. small verifiable PRs. the result must match the original exactly, bugs included.`
 
@@ -35,7 +35,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 
 - `/skill:interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's a real bug or regression.` Read the Dropped list too.
 - `/skill:create-formal-verification-skill prove <property> holds in <module>, even when <steps> interleave or retry.` After merges or refactors in that code: `/skill:maintain-formal-verification-skill`.
-- `/skill:swarm check every package under <dir> against its check script. one worker per package. one report.`
+- `/skill:ppswarm check every package under <dir> against its check script. one worker per package. one report.`
 - `/skill:pp-mode open the pr. small ordered commits, evidence in the description.`
 - `/skill:pp-mode babysit this pr. get it green.` For status only: `/skill:pp-mode check on pr <number>. anything outstanding?`
 - `/skill:pp-mode land the stack.`

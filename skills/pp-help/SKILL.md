@@ -10,9 +10,9 @@ For a help question, don't start the work. Read the workflow you recommend, lead
 
 ## Get started
 
-[Install ppstack and pi-subagents](../../README.md#installation). Start a task with `/skill:pp-mode`, the goal and a check that can pass or fail. Pi loads the skill for that message, not as a persistent mode. The parent selects a playbook, tracks its steps, and delegates to native `pi-subagents` roles (`worker`, `delegate`, `reviewer`, `scout`, `oracle`, `researcher`) per [Pi subagents](../pp-mode/references/pi-subagents.md). [Prompting](references/prompting.md) and [recipes](references/recipes.md) have examples.
+[Install ppstack](../../README.md#installation) on **Pi** or **Antigravity**. Start a task with `pp-mode` (`/skill:pp-mode` on Pi, or name `pp-mode` directly on Antigravity), the goal, and a check that can pass or fail. The parent selects a playbook, tracks its steps, and delegates to the active host's native subagents per [Host runtime adapter](../pp-mode/references/runtime.md). [Prompting](references/prompting.md) and [recipes](references/recipes.md) have examples.
 
-Models, thinking levels, and concurrency are configured natively in Pi's `settings.json` (`subagents.defaultModel`, `subagents.defaultThinking`, `subagents.agentOverrides`) and inspected with `/subagents-models`.
+Models, thinking levels, and concurrency are configured natively in the host (Pi: `~/.pi/agent/settings.json` and `/subagents-models`; Antigravity: native model selection and `run_workflow` budgets).
 
 When proof matters, check for an existing project harness before recommending [`/skill:create-verification-skill`](../create-verification-skill/SKILL.md). For races and invariants, check for an existing formal verification skill before suggesting creation or maintenance.
 
@@ -31,7 +31,7 @@ When proof matters, check for an existing project harness before recommending [`
 | Know what a small diff could break outside itself | [`/skill:blast-radius`](../blast-radius/SKILL.md) |
 | Learn the expert terms for what you are building and rewrite its description | [`/skill:reframe`](../reframe/SKILL.md) |
 | Settle types and module shape before code that crosses a function boundary | [`/skill:architect`](../architect/SKILL.md) |
-| Run parallel checks over slices with native `pi-subagents` | [`/skill:swarm`](../swarm/SKILL.md) |
+| Run parallel batch checks over slices without colliding with Antigravity's built-in `/swarm` | [`ppswarm`](../ppswarm/SKILL.md) |
 | Have independent adversaries examine a diff and prove failures by running repros | [`/skill:interrogate`](../interrogate/SKILL.md) |
 | Fix a bug test-first when a cheap local test exists | [`/skill:tdd`](../tdd/SKILL.md) |
 | Apply TypeScript rules to `.ts` or `.tsx` work | [`/skill:typescript-best-practices`](../typescript-best-practices/SKILL.md) |
@@ -58,7 +58,7 @@ When proof matters, check for an existing project harness before recommending [`
 Close calls:
 
 - `/skill:how` explains what the code does. `/skill:why` explains the reasons. `/skill:teach` runs one or both and explains the result plainly.
-- `/skill:swarm` splits independent work into parallel slices and returns one report.
+- `ppswarm` splits independent work into parallel batch slices and returns one report (on Antigravity, use `/swarm` separately when you want an interactive multi-agent board).
 - `/skill:interrogate` reviews the diff adversarially with proven repros. `/skill:blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
 - `/skill:recall` rebuilds context across recent chats. `/skill:ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
 - `/skill:figure-it-out` designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.
@@ -74,13 +74,13 @@ Playbooks are step lists inside `/skill:pp-mode`, not slash commands. Describe t
 - "full autopilot on this queue" runs Autopilot-full. "autopilot, don't merge" runs Autopilot-stack.
 - "run the eval playbook" runs Eval.
 
-For work spanning phases, the [Multi-phase plan](../pp-mode/playbooks/multi-phase-plan.md) writes a plan. For a design question, use the Prototype playbook or `/skill:architect`. The [main skill](../pp-mode/SKILL.md) lists each playbook and the engineering principles it can apply. Ask for a principle by name or invoke `/skill:principle-<name>` directly.
+For work spanning phases, the [Multi-phase plan](../pp-mode/playbooks/multi-phase-plan.md) writes a plan. For a design question, use the Prototype playbook or `architect`. The [main skill](../pp-mode/SKILL.md) lists each playbook and the engineering principles under `skills/pp-mode/references/principles/`. Ask for any principle by name.
 
 ## Troubleshoot a run
 
-- Mode drifted? Start a new task with `/skill:pp-mode`. If a skill didn't trigger automatically, invoke it explicitly with `/skill:<name>`.
-- Subagent setup issue? Run `/subagents-doctor`, inspect `subagent_agents({})`, and check [Pi subagents](../pp-mode/references/pi-subagents.md).
-- A model choice didn't apply? Check `/subagents-models` and `subagents` in `~/.pi/agent/settings.json` or `.pi/settings.json`.
+- Mode drifted? Start a new task with `pp-mode`. If a skill didn't trigger automatically, invoke it explicitly (`/skill:<name>` on Pi; name the skill directly on Antigravity).
+- Subagent setup issue? Check [Host runtime adapter](../pp-mode/references/runtime.md) (on Pi: `/subagents-doctor` and `subagent_agents({})`; on Antigravity: `manage_subagents`).
+- A model choice didn't apply? Check native host settings (on Pi: `/subagents-models` and `settings.json`).
 - Workers collided? Assign separate worktrees. A fresh context does not isolate files.
 - An unattended run never finishes? Give it a pass/fail check instead of a duration. A green build alone doesn't prove behavior. Ask for the real flow, stored value or profile.
 

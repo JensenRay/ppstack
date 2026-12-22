@@ -54,7 +54,7 @@ Commit it only when the work is ambitious enough that a reviewer needs the trail
 
 ## Audit the log against the transcript
 
-At the end of the run, before handing back, check the log told the truth. Use the visible conversation or resolve its exact saved session. In Pi's bash tool, run `uv run --no-project python ../pp-mode/scripts/sessions.py --cwd "$worktree" --current --branch` from this skill's directory. Set `worktree` to the working directory where the run began. For another worker's run, follow [Session pickup](../pp-mode/playbooks/session-pickup.md). If no record matches, report which rows could be checked against the visible conversation. Walk this run's rows against what actually happened. Each stretch of them begins at one of this run's `start` rows, or at the first row if this run created the log, and ends at the next `start` row of another run:
+At the end of the run, before handing back, check the log told the truth. Use the visible conversation or resolve its exact saved session per [Host runtime adapter](../pp-mode/references/runtime.md): on Pi, run `uv run --no-project python ../pp-mode/scripts/sessions.py --cwd "$worktree" --current --branch`; on Antigravity, read `<appDataDir>/brain/<conversation-id>/.system_generated/logs/transcript.jsonl`. For another worker's run, follow [Session pickup](../pp-mode/playbooks/session-pickup.md). If no record matches, report which rows could be checked against the visible conversation. Walk this run's rows against what actually happened. Each stretch of them begins at one of this run's `start` rows, or at the first row if this run created the log, and ends at the next `start` row of another run:
 
 - Check that every row maps to a real decision or action.
 - Check that each row's evidence resolves and shows what the row claims.
@@ -64,7 +64,7 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ## Independent review of the trail
 
-Before handing back, use [Pi subagents](../pp-mode/references/pi-subagents.md) to spawn a fresh read-only `reviewer` (`context: "fresh"`). Self-review in the same thread does not substitute. If delegation is unavailable, mark the independent review incomplete. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
+Before handing back, use [Host runtime adapter](../pp-mode/references/runtime.md) to spawn a fresh read-only reviewer (Pi: `reviewer` with `context: "fresh"`; Antigravity: `research` or read-only `define_subagent`). Self-review in the same thread does not substitute. If delegation is unavailable, mark the independent review incomplete. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.

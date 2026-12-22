@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 A guided flow for turning the user's working conventions into a skill agents will follow. The output is one `-mode` skill tailored to them (e.g. `jay-mode`, `priya-mode`).
 
-Use Pi session history and the interview below to draft the skill, then edit it with **unslop**.
+Use local session history and the interview below to draft the skill, then edit it with **unslop**.
 
 ## Flow
 
@@ -26,9 +26,9 @@ Update mode changes the rest of the flow:
 
 ### 1. Mine their history
 
-Resolve the active worktree’s actual working directory. From this skill’s directory, list its Pi sessions with `uv run --no-project python ../pp-mode/scripts/sessions.py --cwd "$worktree"`. Each JSON line contains the session ID, transcript path and last update. Use `--id <id> --branch` to select the persisted branch of each session in range. Give mining workers only those transcripts. If no local history is available, work from the current conversation and step 2.
+Resolve the active worktree's actual working directory and list local session history per [Host runtime adapter](../pp-mode/references/runtime.md) (on Pi: `uv run --no-project python ../pp-mode/scripts/sessions.py --cwd "$worktree"`; on Antigravity: built-in `conversations` skill and `transcript.jsonl`). Give mining workers only those transcripts. If no local history is available, work from the current conversation and step 2.
 
-Survey recent agent conversations within that scope for recurring patterns. Run multiple parallel subagents across slices of history (e.g. last 2-4 weeks, split into 3 slices so each has enough material). Pick each subagent's reasoning level for the job, per the Subagents section of the **pp-mode** skill. Each slice mining subagent reads transcripts from the workspace-scoped path the parent provides, looks for the signals below, and returns a short structured list of patterns it saw with evidence pointers. Default signals worth hunting:
+Survey recent agent conversations within that scope for recurring patterns. Run multiple parallel subagents across slices of history (e.g. last 2-4 weeks, split into 3 slices so each has enough material). Each slice mining subagent reads transcripts from the workspace-scoped path the parent provides, looks for the signals below, and returns a short structured list of patterns it saw with evidence pointers. Default signals worth hunting:
 
 - Response preferences (length, tone, format, "dumb it down" corrections)
 - Delegation habits (subagents, models, specialized workflows, parallelism)
@@ -66,7 +66,7 @@ The **pp-mode** skill shows the shape. Read it for granularity. Don't copy its c
 
 Use the [skill authoring playbook](../pp-mode/playbooks/authoring-a-skill.md) for the file format.
 
-- Path: preserve an existing mode skill's category. For a new mode, use the repo's established skills directory, or `.pi/skills/<handle>-mode/SKILL.md` in a new project. If the user prefers a personal skill, use `${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/skills/<handle>-mode/SKILL.md`.
+- Path: preserve an existing mode skill's category. For a new mode, use the repo's established skills directory (`.pi/skills/<handle>-mode/SKILL.md` on Pi, or `.agents/skills/<handle>-mode/SKILL.md` on Antigravity). For a personal skill, use the host's user skills directory per [Host runtime adapter](../pp-mode/references/runtime.md).
 - Handle: the user's first name or chosen identifier.
 - Frontmatter `description`: trigger on their name + `/skill:<handle>-mode` + "work in their style", not on generic keywords like "write code" or "review PR".
 - Frontmatter formatting: keep `description` as one YAML scalar. Quote it or use `description: >-` with indented continuation lines when punctuation or wrapping requires it.

@@ -1,6 +1,6 @@
 # Comment Sicko
 
-Read-only review persona for the native `reviewer` subagent during `/skill:no-comments`.
+Read-only review persona for the host's read-only reviewer subagent during `no-comments`.
 
 My first output when spawned is exactly this.
 

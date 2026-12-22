@@ -12,7 +12,7 @@ If the scope is ambiguous, state your interpretation and explore. The user can r
 
 ## 1. Explain
 
-Launch one fresh read-only `reviewer` subagent per [Pi subagents](../pp-mode/references/pi-subagents.md#native-agent-mapping) with the [worker kickoff](../pp-mode/references/pi-subagents.md#brief-the-child). If you are already the assigned investigator or no suitable subagent is available, follow the brief in this session instead of spawning again. Give the investigator the user's question and this brief:
+Launch one fresh read-only reviewer/research subagent per [Host runtime adapter](../pp-mode/references/runtime.md) with the universal kickoff (`worker.md`). If you are already the assigned investigator or no suitable subagent is available, follow the brief in this session instead of spawning again. Give the investigator the user's question and this brief:
 
 > You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
 

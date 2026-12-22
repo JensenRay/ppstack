@@ -6,13 +6,13 @@ disable-model-invocation: true
 
 # Frontend Design
 
-Read and apply the [**experience-first** principle skill](../principle-experience-first/SKILL.md) first.
+Read and apply the [**experience-first** principle](../pp-mode/references/principles/principle-experience-first.md) first.
 
 ## Design context
 
 Inspect the affected components, tokens, and design rules. Follow the user's explicit requirements first, then any required visual parity baseline, then the project's design system. Use the defaults below only for choices left open. Never edit a parity baseline to make a change pass.
 
-For an interaction with no precedent, apply the [**exhaust-the-design-space** principle skill](../principle-exhaust-the-design-space/SKILL.md) before choosing a direction. When exploring different visual styles, vary the defaults rather than giving every prototype the same look.
+For an interaction with no precedent, apply the [**exhaust-the-design-space** principle](../pp-mode/references/principles/principle-exhaust-the-design-space.md) before choosing a direction. When exploring different visual styles, vary the defaults rather than giving every prototype the same look.
 
 For a review, report findings and recommendations without editing. For implementation, proceed within the authorized scope. Get approval before adding dependencies, changing the router, or expanding scope. If you delegate UI work, give the worker this file's absolute path.
 
@@ -49,7 +49,7 @@ For motion-only changes, preserve both resting layouts, content, actions, and ro
 
 ## Verify the rendered result
 
-Apply the [**prove-it-works** principle skill](../principle-prove-it-works/SKILL.md). Inspect the running interface for alignment, wrapping, whitespace, and occlusion. Try long labels at narrow widths. Traverse cascading menus diagonally, then try the keyboard and touch paths where supported. For motion, run the guide's acceptance checks.
+Apply the [**prove-it-works** principle](../pp-mode/references/principles/principle-prove-it-works.md). Inspect the running interface for alignment, wrapping, whitespace, and occlusion. Try long labels at narrow widths. Traverse cascading menus diagonally, then try the keyboard and touch paths where supported. For motion, run the guide's acceptance checks.
 
 Report what you exercised and what remains unverified. CSS values alone do not prove the result.
 

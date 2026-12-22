@@ -1,11 +1,11 @@
 {
   "name": "ppstack",
   "version": "2.0.0",
-  "description": "pstack for Pi, adapted for native pi-subagents (single-provider, skills only).",
+  "description": "pstack for Pi and Antigravity — single-provider engineering workflows with zero custom agent files.",
   "license": "MIT",
-  "keywords": ["pi-package"],
+  "keywords": ["pi-package", "antigravity-plugin"],
   "repository": "github:JensenRay/ppstack",
-  "files": ["skills"],
+  "files": ["plugin.json", "skills"],
   "pi": {
     "skills": ["./skills"]
   }
