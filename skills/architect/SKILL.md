@@ -1,14 +1,11 @@
 ---
 name: architect
-description: Design types, signatures, state ownership, and module boundaries before implementing non-trivial changes. Use for /skill:architect or design work crossing function boundaries.
+description: "Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in. Use for /skill:architect, 'architect this', 'design this', or non-trivial work where jumping to code would lock in the wrong shape."
+disable-model-invocation: true
 ---
 
 # Architect
 
-Trace every subsystem the change touches before writing logic, then settle **one** coherent design:
+Before writing code, trace every system the change touches, then sketch two different shapes for it (types, signatures, module boundaries) and pick the one where each piece of state has one owner, each task has one way to do it, and callers need to know least. Redesign instead of patching if workarounds repeat.
 
-- Core types, data shapes, and public signatures (model state with state machines, discriminated unions, or tables rather than scattered flags).
-- Module boundaries where each piece of state has one owner, each operation has one path, and callers need to know as little as possible.
-- Tradeoffs, migration risks, and how callers will be updated in one wave.
-
-If an assumption depends on uncertain runtime behavior, test it with a minimal throwaway probe before finalizing. Redesign rather than stacking workarounds. Leave production code untouched if only design was requested.
+For a large or contested design, consult `oracle` for a second opinion or prototype competing shapes per [Prototype](../pp-mode/playbooks/prototype.md) instead of sketching alone.

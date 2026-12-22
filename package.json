@@ -1,15 +1,12 @@
 {
   "name": "ppstack",
   "version": "2.0.0",
-  "description": "Unrestricted worker/reviewer subagents and engineering skills for Pi via pi-subagents.",
+  "description": "pstack for Pi, adapted for native pi-subagents (single-provider, skills only).",
   "license": "MIT",
   "keywords": ["pi-package"],
   "repository": "github:JensenRay/ppstack",
-  "files": ["agents", "skills"],
+  "files": ["skills"],
   "pi": {
-    "skills": ["./skills"],
-    "subagents": {
-      "agents": ["./agents"]
-    }
+    "skills": ["./skills"]
   }
 }

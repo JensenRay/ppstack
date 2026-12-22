@@ -1,34 +1,56 @@
 ---
 name: frontend-design
-description: Design, implement, or review frontend interfaces with clean layout, visual style, typography, interaction, motion, visual parity, and rendered verification. Use for /skill:frontend-design or UI work.
+description: "Design, implement, or review frontend interfaces. Apply layout, typography, color, icon, interaction, and motion standards. Verify the rendered result."
+disable-model-invocation: true
 ---
 
 # Frontend Design
 
-Choose user delight over implementation convenience. Inspect existing components, tokens, and design rules first; follow explicit user requirements, any visual parity baseline, and the project's design system before applying the defaults below.
+Read and apply the [**experience-first** principle skill](../principle-experience-first/SKILL.md) first.
 
-## Layout & Visual Style
+## Design context
+
+Inspect the affected components, tokens, and design rules. Follow the user's explicit requirements first, then any required visual parity baseline, then the project's design system. Use the defaults below only for choices left open. Never edit a parity baseline to make a change pass.
+
+For an interaction with no precedent, apply the [**exhaust-the-design-space** principle skill](../principle-exhaust-the-design-space/SKILL.md) before choosing a direction. When exploring different visual styles, vary the defaults rather than giving every prototype the same look.
+
+For a review, report findings and recommendations without editing. For implementation, proceed within the authorized scope. Get approval before adding dependencies, changing the router, or expanding scope. If you delegate UI work, give the worker this file's absolute path.
+
+## Layout and hierarchy
 
 - Group related elements with alignment and whitespace. Avoid nested cards, oversized wrappers, and redundant dividers.
-- Cut decorative slogans and filler subtitles; keep labels, units, errors, and accessible names.
-- Reveal the primary action through placement, contrast, and weight.
-- Minimalist neutral palette (~90% black/white/gray, ~10% single accent on primary actions or key data). Avoid gradients, neon, heavy saturation, and complex shadows.
+- Remove decorative slogans, subtitles, and explanations. Keep field labels, units, errors, and accessible names.
+- Reveal the primary action through placement, contrast, and weight. Keep headings darker and heavier than body text.
 
-| Element | Default (when project leaves open) |
-| --- | --- |
-| Type | Geist; headings 18px (600–700), body 14–16px (400–500). |
-| Text color | `#181818` primary, `#6A6A6A` secondary on light backgrounds. |
-| Spacing | Generous whitespace (~1.5× usual padding/margins), snapped to a 4px grid. |
-| Corners | 8px–40px radii, tighter on small controls than large dialogs. |
-| Icons | 18px with 1.5px stroke inside a 24px × 24px box. |
+## Visual style
 
-## Interaction & Motion
+Use the minimalist style of Apple's website. Keep 90% of the surface neutral (black, white, and gray). Reserve the other 10% for one accent color on primary actions or key data. Avoid gradients, neon, highly saturated colors, and complex card shadows.
 
-- Reveal secondary actions on hover, focus, or proximity without shifting layout. Provide touch targets and full keyboard access without hover timers.
-- Give cascading desktop menus open/close delays and a safe-triangle path toward the submenu.
-- For transitions, expansion, or layout reflow, follow [references/motion.md](references/motion.md). Keep subjects recognizable and interruptible.
+## Typography, spacing, and icons
 
-## Visual Parity & Verification
+| Element | Default |
+|---|---|
+| Type | Use Geist throughout. Set headings at 18px, weight 600 or 700, and body text at 16px or 14px, weight 400 or 500. |
+| Text color | Use `#181818` for primary text and `#6A6A6A` for secondary text on light backgrounds. |
+| Spacing | Allow 1.5 times the usual padding and margins. Round all spacing to the 4px grid. |
+| Corners | Use radii from 8px to 40px. Give small buttons tighter corners than large dialogs. |
+| Icons | Use [Reicon](https://reicon.dev/docs) at 18px with a 1.5px stroke in a transparent 24px × 24px container. |
 
-- **Visual parity migrations:** capture baseline screenshots across states before editing; never modify baselines or harness rules to force a pass; verify zero unintended pixel diff against the baseline.
-- **Verify the rendered UI:** inspect alignment, wrapping, narrow widths, long labels, keyboard/touch paths, and motion in the running app. CSS inspection alone is not proof; report what was exercised and what remains unverified.
+## Interaction
+
+- Hide secondary actions until the user hovers, focuses within the region, scrolls near it, or interacts with it. Reserve space so targets stay still. Provide a tap target on touchscreens. Never make keyboard users wait for a hover timer.
+- Give cascading desktop menus opening and closing delays. Form a safe triangle from the pointer's last position in the parent item to both ends of the submenu's facing edge. While the pointer travels through it toward the submenu, keep the submenu open and defer switching to siblings.
+
+## Motion
+
+For motion, including navigation, expansion, and layout reflow, read the [motion guide](references/motion.md). Keep the subject recognizable and let new input interrupt the transition.
+
+For motion-only changes, preserve both resting layouts, content, actions, and routing. Do not add demo content or fonts. If the layouts also change, verify them before connecting them with motion.
+
+## Verify the rendered result
+
+Apply the [**prove-it-works** principle skill](../principle-prove-it-works/SKILL.md). Inspect the running interface for alignment, wrapping, whitespace, and occlusion. Try long labels at narrow widths. Traverse cascading menus diagonally, then try the keyboard and touch paths where supported. For motion, run the guide's acceptance checks.
+
+Report what you exercised and what remains unverified. CSS values alone do not prove the result.
+
+Sources: Zachary Zhang, [Frontend Rules That Get AI to Build Clean Interfaces](https://zacharyzhang.com/blog/ai-frontend-design-rules) and [Optimizing Animation in Desktop, Web and iOS Apps](https://zacharyzhang.com/blog/app-animation).
